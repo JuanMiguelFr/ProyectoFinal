@@ -10,7 +10,7 @@ function verificarSesion($rutaLogin = 'login.php') {
     }
 }
 
-function verificarAdmin($rutaRedireccion = '../index.php') {
+function verificarAdmin($rutaRedireccion = 'index.php') {
     verificarSesion('../login.php');
     if ($_SESSION['rol'] !== 'admin') {
         header("Location: $rutaRedireccion");
