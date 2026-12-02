@@ -14,7 +14,6 @@ if (session_status() === PHP_SESSION_NONE) {
 </head>
 <body>
 
-
 <nav class="navbar navbar-expand-lg navbar-dark navbar-custom shadow-sm mb-4">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center fw-bold" href="index.php">
