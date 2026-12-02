@@ -7,12 +7,8 @@ verificarSesion('login.php');
 $errores = [];
 $exito   = "";
 
-
-// Consultar aplicaciones activas
 $apps = $pdo->query("SELECT id_app, nombre_app, categoria FROM aplicaciones WHERE activa = 1 ORDER BY nombre_app ASC")->fetchAll();
 
-
-// Procesar formulario
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $horasRecibidas = $_POST['horas'] ?? [];
     $datosValidos   = [];
@@ -73,10 +69,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-
 include 'menu.php';
 ?>
-
 
 <div class="container mb-5">
     <div class="row justify-content-center">
@@ -93,7 +87,6 @@ include 'menu.php';
                 </div>
             </div>
 
-
             <?php if (!empty($errores)): ?>
                 <div class="alert alert-danger shadow-sm">
                     <h6 class="fw-bold">Por favor corrige los siguientes errores:</h6>
@@ -105,14 +98,12 @@ include 'menu.php';
                 </div>
             <?php endif; ?>
 
-
             <?php if ($exito): ?>
                 <div class="alert alert-success shadow-sm">
                     <h5 class="fw-bold mb-1">¡Registro completado!</h5>
                     <p class="mb-0"><?= htmlspecialchars($exito) ?></p>
                 </div>
             <?php endif; ?>
-
 
             <div class="card shadow-sm">
                 <div class="card-body p-4">
@@ -123,7 +114,6 @@ include 'menu.php';
                             <div class="alert alert-info py-2 small">
                                 <strong>Instrucciones:</strong> Escribe <strong>0</strong> en las aplicaciones que no utilices. Puedes usar decimales (ejemplo: <strong>1.5</strong> para una hora y media).
                             </div>
-
 
                             <div class="table-responsive">
                                 <table class="table align-middle">
@@ -162,7 +152,6 @@ include 'menu.php';
                                 </table>
                             </div>
 
-
                             <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
                                 <div>
                                     <span class="text-muted">Total acumulado:</span>
@@ -178,13 +167,11 @@ include 'menu.php';
     </div>
 </div>
 
-
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const inputs = document.querySelectorAll('.input-horas');
     const contador = document.getElementById('contadorHoras');
     const form = document.getElementById('formEncuesta');
-
 
     function actualizarSuma() {
         let total = 0;
@@ -197,10 +184,8 @@ document.addEventListener('DOMContentLoaded', () => {
         return total;
     }
 
-
     inputs.forEach(input => input.addEventListener('input', actualizarSuma));
     actualizarSuma();
-
 
     if (form) {
         form.addEventListener('submit', (e) => {
@@ -216,6 +201,5 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 </script>
-
 
 <?php include 'footer.php'; ?>

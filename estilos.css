@@ -1,0 +1,40 @@
+@import url('https://googleapis.com');
+:root {
+    --color-primario: #1e3a8a;     
+    --color-secundario: #3b82f6;   
+    --color-fondo: #f1f5f9;        
+    --color-texto: #1e293b;        
+    --color-acento: #10b981;       
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.navbar-custom {
+    background-color: var(--color-primario);
+}
+.btn-primario {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    border: none;
+    transition: background-color 0.2s ease;
+}
+.btn-primario:hover {
+    background-color: var(--color-secundario);
+    color: #ffffff;
+}
+.card-encuesta {
+    border: none;
+    border-top: 5px solid var(--color-primario);
+    border-radius: 10px;
+}
+
+footer {
+    margin-top: auto;
+    background-color: var(--color-primario);
+    color: #cbd5e1;
+}
