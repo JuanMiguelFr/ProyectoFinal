@@ -240,3 +240,60 @@ $repEdades = $pdo->query($sqlEdades)->fetchAll();
         <p class="mb-0">&copy; <?= date('Y') ?> MobiTrack - Módulo de Reportes Estadísticos</p>
     </div>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+// Gráfica 1
+new Chart(document.getElementById('graficaGeneral'), {
+    type: 'bar',
+    data: {
+        labels: <?= json_encode(array_column($repGeneral, 'nombre_app')) ?>,
+        datasets: [{
+            label: 'Horas Totales',
+            data: <?= json_encode(array_map('floatval', array_column($repGeneral, 'total_horas'))) ?>,
+            backgroundColor: '#1e3a8a'
+        }]
+    }
+});
+
+// Gráfica 2
+new Chart(document.getElementById('graficaProductivas'), {
+    type: 'doughnut',
+    data: {
+        labels: <?= json_encode(array_column($repProductivas, 'nombre_app')) ?>,
+        datasets: [{
+            label: 'Horas Productivas',
+            data: <?= json_encode(array_map('floatval', array_column($repProductivas, 'total_horas'))) ?>,
+            backgroundColor: ['#198754', '#20c997', '#0dcaf0', '#6f42c1']
+        }]
+    }
+});
+
+// Gráfica 3
+new Chart(document.getElementById('graficaNoProductivas'), {
+    type: 'doughnut',
+    data: {
+        labels: <?= json_encode(array_column($repNoProductivas, 'nombre_app')) ?>,
+        datasets: [{
+            label: 'Horas No Productivas',
+            data: <?= json_encode(array_map('floatval', array_column($repNoProductivas, 'total_horas'))) ?>,
+            backgroundColor: ['#ffc107', '#fd7e14', '#dc3545', '#d63384']
+        }]
+    }
+});
+
+// Gráfica 4
+new Chart(document.getElementById('graficaEdades'), {
+    type: 'pie',
+    data: {
+        labels: <?= json_encode(array_column($repEdades, 'grupo_edad')) ?>,
+        datasets: [{
+            label: 'Horas por Edad',
+            data: <?= json_encode(array_map('floatval', array_column($repEdades, 'total_horas'))) ?>,
+            backgroundColor: ['#1e3a8a', '#3b82f6', '#10b981', '#f59e0b']
+        }]
+    }
+});
+</script>
+</body>
+</html>
