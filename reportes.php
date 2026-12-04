@@ -196,3 +196,47 @@ $repEdades = $pdo->query($sqlEdades)->fetchAll();
             </div>
         </div>
     </div>
+    // Reporte 4: Horas En El Telefono Por Grupo De Edades
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">4. Horas en el Telefono por Grupo de Edades</h5>
+        </div>
+        <div class="card-body row align-items-center">
+            <div class="col-md-6">
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Grupo de Edad</th>
+                            <th>Encuestas</th>
+                            <th>Total Horas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if (empty($repEdades)): ?>
+                            <tr>
+                                <td colspan="3" class="text-center text-muted">Aún no hay encuestas registradas.</td>
+                            </tr>
+                        <?php else: ?>
+                            <?php foreach ($repEdades as $row): ?>
+                                <tr>
+                                    <td class="fw-bold"><?= htmlspecialchars($row['grupo_edad']) ?></td>
+                                    <td><?= (int)$row['total_encuestados'] ?></td>
+                                    <td class="fw-bold text-primary"><?= number_format((float)$row['total_horas'], 2) ?> hrs</td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <canvas id="graficaEdades"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="py-3 text-center small">
+    <div class="container">
+        <p class="mb-0">&copy; <?= date('Y') ?> MobiTrack - Módulo de Reportes Estadísticos</p>
+    </div>
+</footer>
