@@ -13,7 +13,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $correo   = trim($_POST['correo'] ?? '');
     $password = $_POST['password'] ?? '';
 
-
     if (empty($correo) || empty($password)) {
         $error = "Por favor, completa todos los campos.";
     } else {
