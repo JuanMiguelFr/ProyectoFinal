@@ -91,7 +91,7 @@ $repEdades = $pdo->query($sqlEdades)->fetchAll();
         <button onclick="window.print()" class="btn btn-primario">🖨️ Imprimir / Guardar PDF</button>
     </div>
 
-    <!-- REPORTE 1: HORAS POR APLICACIONES EN GENERAL -->
+    // Reporte 1: horas en aplicaciones en general
     <div class="card shadow-sm mb-4">
         <div class="card-header navbar-custom text-white">
             <h5 class="mb-0">1. Horas de Uso por Aplicaciones en General</h5>
@@ -125,6 +125,74 @@ $repEdades = $pdo->query($sqlEdades)->fetchAll();
             </div>
             <div class="col-md-6">
                 <canvas id="graficaGeneral"></canvas>
+            </div>
+        </div>
+    </div>
+    // Reporte 2 y 3: Aplicaciones Productivas Contra No Productivas
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">2. Horas en Apps Productivas</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm mb-3">
+                        <thead>
+                            <tr>
+                                <th>Aplicación</th>
+                                <th>Total Horas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (empty($repProductivas)): ?>
+                                <tr>
+                                    <td colspan="2" class="text-center text-muted">Sin registros en apps productivas.</td>
+                                </tr>
+                            <?php else: ?>
+                                <?php foreach ($repProductivas as $row): ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($row['nombre_app']) ?></td>
+                                        <td class="fw-bold"><?= number_format((float)$row['total_horas'], 2) ?> hrs</td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                    <canvas id="graficaProductivas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">3. Horas en Apps No Productivas</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm mb-3">
+                        <thead>
+                            <tr>
+                                <th>Aplicación</th>
+                                <th>Total Horas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (empty($repNoProductivas)): ?>
+                                <tr>
+                                    <td colspan="2" class="text-center text-muted">Sin registros en apps no productivas.</td>
+                                </tr>
+                            <?php else: ?>
+                                <?php foreach ($repNoProductivas as $row): ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($row['nombre_app']) ?></td>
+                                        <td class="fw-bold"><?= number_format((float)$row['total_horas'], 2) ?> hrs</td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                    <canvas id="graficaNoProductivas"></canvas>
+                </div>
             </div>
         </div>
     </div>
