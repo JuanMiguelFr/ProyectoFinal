@@ -3,23 +3,17 @@ require 'conexion.php';
 require 'auth.php';
 verificarSesion('login.php');
 
-
 $errores = [];
 $exito   = "";
 
 $apps = $pdo->query("SELECT id_app, nombre_app, categoria FROM aplicaciones WHERE activa = 1 ORDER BY nombre_app ASC")->fetchAll();
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $horasRecibidas = $_POST['horas'] ?? [];
     $datosValidos   = [];
     $sumaTotalHoras = 0;
-
-
     foreach ($apps as $app) {
         $id = $app['id_app'];
         $valor = $horasRecibidas[$id] ?? '';
-
-
         if ($valor === '' || !is_numeric($valor)) {
             $errores[] = "Debes ingresar un valor numérico válido para " . $app['nombre_app'] . " (escribe 0 si no la usas).";
         } else {
@@ -34,32 +28,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     }
-
-
     if (empty($errores) && empty($datosValidos)) {
         $errores[] = "Debes registrar al menos una aplicación con mayor a 0 horas de uso.";
     }
     if ($sumaTotalHoras > 24) {
         $errores[] = "La suma total de horas diarias ($sumaTotalHoras hrs) no puede superar las 24 horas del día.";
     }
-
-
     if (empty($errores)) {
         try {
             $pdo->beginTransaction();
-
-
             $stmtEncuesta = $pdo->prepare("INSERT INTO encuestas (id_usuario) VALUES (?)");
             $stmtEncuesta->execute([$_SESSION['id_usuario']]);
             $idEncuesta = $pdo->lastInsertId();
-
-
             $stmtDetalle = $pdo->prepare("INSERT INTO detalle_encuesta (id_encuesta, id_app, horas_diarias) VALUES (?, ?, ?)");
             foreach ($datosValidos as $idApp => $horas) {
                 $stmtDetalle->execute([$idEncuesta, $idApp, $horas]);
             }
-
-
             $pdo->commit();
             $exito = "¡Gracias por participar! Tus respuestas se han guardado correctamente.";
         } catch (Exception $e) {
@@ -68,10 +52,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-
 include 'menu.php';
 ?>
-
 <div class="container mb-5">
     <div class="row justify-content-center">
         <div class="col-lg-8">
@@ -86,7 +68,6 @@ include 'menu.php';
                     </div>
                 </div>
             </div>
-
             <?php if (!empty($errores)): ?>
                 <div class="alert alert-danger shadow-sm">
                     <h6 class="fw-bold">Por favor corrige los siguientes errores:</h6>
@@ -97,14 +78,12 @@ include 'menu.php';
                     </ul>
                 </div>
             <?php endif; ?>
-
             <?php if ($exito): ?>
                 <div class="alert alert-success shadow-sm">
                     <h5 class="fw-bold mb-1">¡Registro completado!</h5>
                     <p class="mb-0"><?= htmlspecialchars($exito) ?></p>
                 </div>
             <?php endif; ?>
-
             <div class="card shadow-sm">
                 <div class="card-body p-4">
                     <?php if (empty($apps)): ?>
@@ -114,7 +93,6 @@ include 'menu.php';
                             <div class="alert alert-info py-2 small">
                                 <strong>Instrucciones:</strong> Escribe <strong>0</strong> en las aplicaciones que no utilices. Puedes usar decimales (ejemplo: <strong>1.5</strong> para una hora y media).
                             </div>
-
                             <div class="table-responsive">
                                 <table class="table align-middle">
                                     <thead class="table-light">
@@ -151,7 +129,6 @@ include 'menu.php';
                                     </tbody>
                                 </table>
                             </div>
-
                             <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
                                 <div>
                                     <span class="text-muted">Total acumulado:</span>
@@ -166,13 +143,11 @@ include 'menu.php';
         </div>
     </div>
 </div>
-
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const inputs = document.querySelectorAll('.input-horas');
     const contador = document.getElementById('contadorHoras');
     const form = document.getElementById('formEncuesta');
-
     function actualizarSuma() {
         let total = 0;
         inputs.forEach(input => {
@@ -183,7 +158,6 @@ document.addEventListener('DOMContentLoaded', () => {
         contador.className = total > 24 ? 'fs-5 text-danger fw-bold ms-1' : 'fs-5 text-primary fw-bold ms-1';
         return total;
     }
-
     inputs.forEach(input => input.addEventListener('input', actualizarSuma));
     actualizarSuma();
 
@@ -201,5 +175,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 </script>
-
 <?php include 'footer.php'; ?>
