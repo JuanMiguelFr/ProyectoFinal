@@ -64,7 +64,9 @@ $repEdades = $pdo->query($sqlEdades)->fetchAll();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reportes de Uso - MobiTrack</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <link rel="stylesheet" href="estilos.css">
+
 </head>
 <body>
 
@@ -77,10 +79,12 @@ $repEdades = $pdo->query($sqlEdades)->fetchAll();
         <div class="collapse navbar-collapse" id="menuAdmin">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" href="dashboard.php">Inicio</a></li>
+
                 <li class="nav-item"><a class="nav-link" href="crud.php">Gestión de Apps</a></li>
                 <li class="nav-item"><a class="nav-link active" href="reportes.php">Reportes</a></li>
             </ul>
             <a href="logout.php" class="btn btn-outline-light btn-sm">Cerrar Sesión</a>
+
         </div>
     </div>
 </nav>
