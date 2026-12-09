@@ -30,7 +30,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link active" href="index.php">Realizar Encuesta</a></li>
                 <?php if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin'): ?>
-                    <li class="nav-item"><a class="nav-link text-warning fw-semibold" href="admin/dashboard.php">Panel Admin</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning fw-semibold" href="dashboard.php">Panel Admin</a></li>
                 <?php endif; ?>
             </ul>
             <div class="d-flex align-items-center">

@@ -15,7 +15,7 @@ $totalHoras     = $pdo->query("SELECT COALESCE(SUM(horas_diarias), 0) FROM detal
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - MobiTrack</title>
     <link href="https://jsdelivr.net" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/estilos.css">
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
@@ -28,11 +28,11 @@ $totalHoras     = $pdo->query("SELECT COALESCE(SUM(horas_diarias), 0) FROM detal
         <div class="collapse navbar-collapse" id="menuAdmin">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link active" href="dashboard.php">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link" href="apps_crud.php">Gestión de Apps</a></li>
+                <li class="nav-item"><a class="nav-link" href="crud.php">Gestión de Apps</a></li>
                 <li class="nav-item"><a class="nav-link" href="reportes.php">Reportes</a></li>
             </ul>
             <span class="navbar-text text-white me-3 small">Hola, <strong><?= htmlspecialchars($_SESSION['nombre']) ?></strong></span>
-            <a href="../logout.php" class="btn btn-outline-light btn-sm">Cerrar Sesión</a>
+            <a href="logout.php" class="btn btn-outline-light btn-sm">Cerrar Sesión</a>
         </div>
     </div>
 </nav>
@@ -80,7 +80,7 @@ $totalHoras     = $pdo->query("SELECT COALESCE(SUM(horas_diarias), 0) FROM detal
         <div class="card-body p-4">
             <h5 class="fw-bold">Accesos Rápidos</h5>
             <p class="text-muted">Administra el catálogo de aplicaciones disponibles en la encuesta o consulta las estadísticas de uso recopiladas.</p>
-            <a href="apps_crud.php" class="btn btn-primario me-2">Administrar Aplicaciones</a>
+            <a href="crud.php" class="btn btn-primario me-2">Administrar Aplicaciones</a>
             <a href="reportes.php" class="btn btn-success">Ver Reportes Detallados</a>
         </div>
     </div>

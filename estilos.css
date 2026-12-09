@@ -1,40 +1,207 @@
-@import url('https://googleapis.com');
+@import url('https://play.google.com/store/apps/details?id=com.mobitrack.py&hl=es_PE');
 :root {
-    --color-primario: #1e3a8a;     
-    --color-secundario: #3b82f6;   
-    --color-fondo: #f1f5f9;        
-    --color-texto: #1e293b;        
-    --color-acento: #10b981;       
+    --azul: #1e3a8a;
+    --azul-claro: #3b82f6;
+    --fondo: #f1f5f9;
+}
+* {
+    box-sizing: border-box;
 }
 body {
-    font-family: 'Poppins', sans-serif;
-    background-color: var(--color-fondo);
-    color: var(--color-texto);
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    color: #333;
+    margin: 0;
+}
+.navbar-custom, footer {
+    background: var(--azul);
+    color: white;
+    padding: 18px;
+}
+.navbar-brand {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+}
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 25px auto;
+}
+.card {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px #0001;
+    overflow: hidden;
+}
+.card-header {
+    background: var(--azul);
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
+.card-header h4 {
+    color: white;
+}
+.card-body {
+    padding: 22px;
+}
+.card-footer {
+    background: #f8fafc;
+    padding: 15px;
+    text-align: center;
+}
+.card-footer a {
+    color: var(--azul-claro);
+    text-decoration: none;
+}
+.form-label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+.form-control {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.form-control:focus {
+    outline: 2px solid #93c5fd;
+    border-color: var(--azul-claro);
+}
+.mb-3 {
+    margin-bottom: 15px;
+}
+.btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-primary,
+.btn-dark,
+.btn-primario {
+    background: var(--azul);
+    color: white;
+}
+.btn:hover {
+    background: var(--azul-claro);
+}
+.w-100 {
+    width: 100%;
+}
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+.table th {
+    background: var(--azul);
+    color: white;
+}
+.table th, .table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+.table-responsive {
+    overflow-x: auto;
+}
+.alert {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+.alert-danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+.alert-success {
+    background: #dcfce7;
+    color: #166534;
+}
+.alert-info {
+    background: #dbeafe;
+    color: #1e40af;
+}
+.alert-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+.badge {
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+.bg-success-subtle {
+    background: #dcfce7;
+}
+.text-success {
+    color: #166534;
+}
+.bg-warning-subtle {
+    background: #fef3c7;
+}
+.text-dark {
+    color: #92400e;
+}
+.input-group {
     display: flex;
-    flex-direction: column;
+}
+.input-group-text {
+    padding: 10px;
+    background: #eee;
+    border: 1px solid #ccc;
+}
+body.bg-light {
+    background: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     min-height: 100vh;
 }
-.navbar-custom {
-    background-color: var(--color-primario);
+body.bg-light .container {
+    max-width: 450px;
 }
-.btn-primario {
-    background-color: var(--color-primario);
-    color: #ffffff;
+body.bg-light .card-header {
+    background: var(--azul);
+}
+footer {
+    text-align: center;
+    margin-top: 30px;
+}
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .table th, .table td {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+.btn-outline-light {
+    background: #569be5;
+    color: white;
     border: none;
-    transition: background-color 0.2s ease;
-}
-.btn-primario:hover {
-    background-color: var(--color-secundario);
-    color: #ffffff;
-}
-.card-encuesta {
-    border: none;
-    border-top: 5px solid var(--color-primario);
-    border-radius: 10px;
 }
 
-footer {
-    margin-top: auto;
-    background-color: var(--color-primario);
-    color: #cbd5e1;
+.btn-outline-light:hover {
+    background: #000f4f;
+    color: white;
 }

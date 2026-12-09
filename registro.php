@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro - Encuesta Móvil</title>
     <link href="https://jsdelivr.net" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/estilos.css">
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body class="bg-light">
 <div class="container mt-5">
